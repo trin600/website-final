@@ -12,6 +12,7 @@
 
       .slider {
         width: 100%;
+        height: 100vh;
         overflow: hidden;
       }
 
@@ -20,6 +21,25 @@
         width: 200%;
         height: 100%;
         transition: transform 1s ease;
+        position: relative;
+      }
+      
+      .slider::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        
+        background: linear-gradient(
+      to right,
+      black 0%,
+      black 20%,
+      #000000 40%,
+      #000000 65%,
+      transparent 100%;
+      );
+      
+      animation: reveal 3s ease foward;
       }
 
       .slides img {
@@ -28,15 +48,34 @@
         object-fit: cover;
       }
       
-      .slides video {
+      .video-container{
         width: 50%;
-        object-fit: cover;
+        position: relative;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      
+      .video-container video {
+        width: 100%;
+        height: 100%;
+      object-fit: cover;
       }
 
       input {
         display: none;
       }
-
+      
+      /* Gradient trasition*/
+      @keyframes reveal{
+        from{
+          transform: translateX(0);
+        }
+        
+        to {
+          transform: translateX(100%);
+        }
+      }
+      
       #slide2:checked~.slider .slides {
         transform: translateX(-50%);
       }
@@ -74,11 +113,11 @@
         
         <div class="video-container">
           
-        </div>
         <video autoplay muted loop>
           <source src="animated_rain.mp4" type="video/mp4">
         </video>
-      </div>
+        </div>
+        </div>
     </div>
 
     <div class="navigation">
