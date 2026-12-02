@@ -37,18 +37,22 @@
       }
 
       .navigation {
-        position: absolute;
+        position: fixed;
         bottom: 30px;
         left: 50%;
         transform: translateX(-50%);
         display: flex;
         gap: 20px;
+        z-index: 100;
       }
       
       .navigation label {
+        display: block;
         background: black;
-        padding: 12px 20px;
+        color: white;
+        padding: 15px 20px;
         cursor: pointer;
+        font-size: 16px
       }
     </style>
   </head>
@@ -61,7 +65,7 @@
     <div class="slider">
       <div class="slides">
         <img src="home_page.jpg" alt="apartment picture. why is it called an apartment when they're build together">
-        <img src="balconey.jpg" alt="an outdoor picture on a balcony, with an outdoor autumn bloom tree">
+        <img src="animated_rain.mp4" alt="an outdoor picture on a balcony, with an outdoor autumn bloom tree">
       </div>
     </div>
     
