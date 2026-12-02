@@ -27,12 +27,17 @@
         height: 100%;
         object-fit: cover;
       }
+      
+      .slides video {
+        width: 50%;
+        object-fit: cover;
+      }
 
       input {
         display: none;
       }
 
-      #slide2:checked ~ .slider .slides {
+      #slide2:checked~.slider .slides {
         transform: translateX(-50%);
       }
 
@@ -45,7 +50,7 @@
         gap: 20px;
         z-index: 100;
       }
-      
+
       .navigation label {
         display: block;
         background: black;
@@ -54,25 +59,32 @@
         cursor: pointer;
         font-size: 16px
       }
+      
     </style>
   </head>
 
   <body>
-    
+
     <input type="radio" name="slide" id="slide1" checked>
     <input type="radio" name="slide" id="slide2">
-    
+
     <div class="slider">
       <div class="slides">
         <img src="home_page.jpg" alt="apartment picture. why is it called an apartment when they're build together">
-        <img src="animated_rain.mp4" alt="an outdoor picture on a balcony, with an outdoor autumn bloom tree">
+        
+        <div class="video-container">
+          
+        </div>
+        <video autoplay muted loop>
+          <source src="animated_rain.mp4" type="video/mp4">
+        </video>
       </div>
     </div>
-    
+
     <div class="navigation">
-  <label for="slide1">Previous</label>
-  <label for="slide2">Next</label>
-</div>
+      <label for="slide1">Previous</label>
+      <label for="slide2">Next</label>
+    </div>
 
   </body>
 
