@@ -8,6 +8,7 @@
       body {
         margin: 0;
         overflow: hidden;
+        background-color: #333571;
       }
 
       .slides {
@@ -24,12 +25,13 @@
         position: relative;
       }
 
-      @keyframes growBlock{
-        0% { 
-          width: 0; 
+      @keyframes growBlock {
+        0% {
+          width: 0;
         }
-        100% { 
-          width: 80%; 
+
+        100% {
+          width: 80%;
         }
       }
 
@@ -40,14 +42,12 @@
         pointer-events: none;
         z-index: 2;
 
-        background: linear-gradient(
-          to right,
+        background: linear-gradient(to right,
 
-        transparent 35%,
+            transparent 35%,
             #000000 48.5%,
             #000000 51.5%,
-            transparent 65%
-          );
+            transparent 65%);
         background-size: 200% 100%;
         background-repeat: no-repeat;
         background-position: 0% 0;
@@ -55,42 +55,41 @@
         transition: background-position 1s ease;
       }
 
-      #slide2:checked ~ .slider::after {
+
+      .slider::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: 0;
+        width: 0;
+        pointer-events: none;
+        z-index: 1;
+
+        background-image: linear-gradient(to right,
+            transparent 0%,
+            #000000 50%,
+            transparent 100%);
+        background-size: 200% 100%;
+        background-repeat: no-repeat;
+        background-position: 0% 0;
+        opacity: 0.8;
+
+        animation: growBlock 2s ease 0.5s forwards;
+        transition: right 1s ease, background-position 1s ease 1s;
+      }
+
+      #slide2:checked~.slider::before {
+        right: 20%;
+        background-position: 100% 0;
+
+        transition: right 1s ease 1s, background-position 1s ease 1s;
+      }
+
+      #slide2:checked~.slider::after {
 
         background-position: 100% 0;
       }
-
-  .slider::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  width: 0;
-  pointer-events: none;
-  z-index: 1;
-
-  background-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000000 50%,
-    transparent 100%
-  );
-  background-size: 200% 100%;
-  background-repeat: no-repeat;
-  background-position: 0% 0;
-  opacity: 0.8;
-
-  animation: growBlock 2s ease 0.5s forwards;
-  transition: right 1s ease, background-position 1s ease 1s;
-}
-
-#slide2:checked ~ .slider::before {
-  right: 20%;
-  background-position: 100% 0;
-
-  transition: right 1s ease 1s, background-position 1s ease 1s;
-}
 
       .slides img {
         width: 50%;
