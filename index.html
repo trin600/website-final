@@ -10,36 +10,86 @@
         overflow: hidden;
       }
 
-      .slider {
-        position: relative;
-        width: 100%;
-        height: 100vh;
-        overflow: hidden;
-      }
-
       .slides {
         display: flex;
         width: 200%;
         height: 100%;
         transition: transform 1s ease;
+      }
+
+      .slider {
+        width: 100%;
+        height: 100vh;
+        overflow: hidden;
         position: relative;
       }
-.slider::after {
+
+      @keyframes growBlock{
+        0% { 
+          width: 0; 
+        }
+        100% { 
+          width: 80%; 
+        }
+      }
+
+      .slider::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 2;
+
+        background: linear-gradient(
+          to right,
+
+        transparent 35%,
+            #000000 48.5%,
+            #000000 51.5%,
+            transparent 65%
+          );
+        background-size: 200% 100%;
+        background-repeat: no-repeat;
+        background-position: 0% 0;
+
+        transition: background-position 1s ease;
+      }
+
+      #slide2:checked ~ .slider::after {
+
+        background-position: 100% 0;
+      }
+
+  .slider::before {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 0;
   pointer-events: none;
+  z-index: 1;
 
-  background: linear-gradient(
+  background-image: linear-gradient(
     to right,
-    black 0%,
-    black 20%,
-    #000000 40%,
-    #000000 65%,
+    transparent 0%,
+    #000000 50%,
     transparent 100%
   );
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  background-position: 0% 0;
+  opacity: 0.8;
 
-  animation: reveal 3s ease forwards;
+  animation: growBlock 2s ease 0.5s forwards;
+  transition: right 1s ease, background-position 1s ease 1s;
+}
+
+#slide2:checked ~ .slider::before {
+  right: 20%;
+  background-position: 100% 0;
+
+  transition: right 1s ease 1s, background-position 1s ease 1s;
 }
 
       .slides img {
@@ -63,17 +113,6 @@
 
       input {
         display: none;
-      }
-
-      /* Gradient trasition*/
-      @keyframes reveal {
-        from {
-          transform: translateX(0);
-        }
-
-        to {
-          transform: translateX(100%);
-        }
       }
 
       #slide2:checked~.slider .slides {
