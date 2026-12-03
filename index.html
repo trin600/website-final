@@ -47,13 +47,13 @@
       }
 
 
-      .slider::before {
+ .slider::before,
+      .block-left {
         content: "";
         position: absolute;
         top: 0;
         bottom: 0;
-        right: 0;
-        left: 100%;
+        width: 0;
         pointer-events: none;
         z-index: 1;
 
@@ -63,56 +63,48 @@
             transparent 100%);
         background-size: 200% 100%;
         background-repeat: no-repeat;
-        background-position: 0% 0;
         opacity: 0.8;
-
-        animation: growFromRight 3s ease forwards;
       }
+
+  
+      .slider::before {
+        right: 0;
+        width: 80%;
+        background-position: 0% 0;
+        
+         transform-origin: right center;
+        animation: growOnLoad 1.5s ease backwards; 
+        transition: width 2s ease 1.5s;           
+      }
+
+
+      .block-left {
+        left: 0;
+        background-position: 100% 0;
+
+        transition: width 2s ease;             
+      }
+
 
       #slide2:checked~.slider::before {
-        animation: swapToLeft 3s ease forwards;
+        width: 0;
+        transition: width 2s ease;
       }
+
+      #slide2:checked~.slider .block-left {
+        width: 80%;
+        transition: width 2s ease 1.5s;
+      }
+
+      @keyframes growOnLoad {
+        0%   { transform: scaleX(0); }
+        100% { transform: scaleX(1); }
+      }
+      
 
       #slide2:checked~.slider::after {
 
         background-position: 100% 0;
-      }
-
-      @keyframes growFromRight {
-         0% {
-          left: 100%;
-          right: 0;
-        }
-        100% {
-          left: 20;
-          right: 0%;
-        }
-      }
-
-      @keyframes swapToLeft {
-
-        0% {
-          left: 20%;
-          right: 0;
-          background-position: 0% 0;
-        }
-        50% {
-          left: 100%;
-          right: 0;
-          background-position: 0% 0;
-        }
-
-        51% {
-          left: 0;
-          right: 100%;
-          background-position: 100% 0;
-        }
-
-        100% {
-          left: 0;
-          right: 20%;
-          background-position: 100% 0;
-        }
       }
 
       .slides img {
@@ -179,6 +171,7 @@
           </video>
         </div>
       </div>
+      <div class="block-left"></div>
     </div>
 
     <div class="navigation">
