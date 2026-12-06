@@ -36,9 +36,14 @@
       }
 
       /*I used AI to look up how to group and move different text type together */
-      .text-block1 {
+      .text-block1,
+      .text-block2 {
         margin-top: 100px;
         margin-left: 350px;
+        opacity: 0;
+        visibility: hidden;
+
+        transition: opacity 0.6s ease, visibility 0s linear 0.6s;
       }
 
       .slides {
@@ -55,13 +60,15 @@
         position: relative;
       }
 
+      /*Ai was used to make the sliding animation for the slides*/
       .slider::after {
         content: "";
         position: absolute;
         inset: 0;
         pointer-events: none;
         z-index: 2;
-        /*layer 1 for smoother transition between slides*/
+
+        /*I used AI to make layer 1 for smoother transition between slides and used to key frame the layers to move with the slides*/
         background: linear-gradient(to right,
 
             transparent 35%,
@@ -167,8 +174,9 @@
         display: none;
       }
 
-      #slide2:checked~.slider .slides {
-        transform: translateX(-50%);
+      #slide2:checked~.slider .slides
+      {
+      transform: translateX(-50%);
       }
 
       /* 1200px centered content container */
@@ -235,10 +243,47 @@
       #slide2:checked~.navigation label[for="slide2"] {
         display: none;
       }
+
+      /*I used AI to figure out how to do a fade in and out animations when clicking on the arrow*/
+      #slide1:checked~.slider .text-block1 {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.6s ease 2s;
+      }
+
+      #slide2:checked~.slider .text-block2 {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.6s ease 2s;
+      }
     </style>
   </head>
 
   <body>
+
+
+
+
+    <input type="radio" name="slide" id="slide1" checked>
+    <input type="radio" name="slide" id="slide2">
+
+    <div class="slider">
+      <div class="slides">
+        <img src="home_img/home_page.jpg" alt="apartment picture. why is it called an apartment when they're build together">
+
+
+
+
+      <div class="video-container">
+
+        <video autoplay muted loop preload="auto">
+          <source src="home_img/animated_rain.mp4" type="video/mp4">
+        </video>
+
+      </div>
+    </div>
+    <div class="block-left"></div>
+
 
     <div class="container">
       <div class="text-block1">
@@ -251,21 +296,14 @@
       </div>
     </div>
 
-    <input type="radio" name="slide" id="slide1" checked>
-    <input type="radio" name="slide" id="slide2">
-
-    <div class="slider">
-      <div class="slides">
-        <img src="home_img/home_page.jpg" alt="apartment picture. why is it called an apartment when they're build together">
-
-        <div class="video-container">
-
-          <video autoplay muted loop preload="auto">
-            <source src="home_img/animated_rain.mp4" type="video/mp4">
-          </video>
-        </div>
+    
+      <div class="container">
+      <div class="text-block2">
+        <h1> GBDA 228</h1>
+        <p>Final Website
+        </p>
       </div>
-      <div class="block-left"></div>
+    </div>
     </div>
 
     <div class="navigation">
