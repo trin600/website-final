@@ -4,11 +4,41 @@
     <meta charset="UTF-8">
     <title>Final Website</title>
     <!-- Created by Trinity Lee on December 02 2026 -->
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Cherry+Bomb+One&display=swap" rel="stylesheet">
+
+
     <style>
+      h1 {
+        margin-top: 0;
+        font-size: 100px;
+
+        font-family: "Cherry Bomb One", system-ui;
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      p {
+        font-size: 40px;
+        font-family: "Caveat", cursive;
+        font-optical-sizing: auto;
+        font-weight: <weight>;
+        font-style: normal;
+      }
+
       body {
         margin: 0;
         overflow: hidden;
         background-color: #333571;
+      }
+
+      /*I used AI to look up how to group and move different text type together */
+      .text-block1 {
+        margin-top: 100px;
+        margin-left: 350px;
       }
 
       .slides {
@@ -31,7 +61,7 @@
         inset: 0;
         pointer-events: none;
         z-index: 2;
-/*layer 1 for smoother transition between slides*/
+        /*layer 1 for smoother transition between slides*/
         background: linear-gradient(to right,
 
             transparent 35%,
@@ -60,11 +90,11 @@
         /*layer 2 growing after animation for text*/
         background-image: linear-gradient(to right,
             transparent 0%,
-            #000000 50%,
+            #000000 60%,
             transparent 100%);
         background-size: 200% 100%;
         background-repeat: no-repeat;
-        opacity: 0.8;
+        opacity: 0.9;
       }
 
 
@@ -141,56 +171,85 @@
         transform: translateX(-50%);
       }
 
-      .navigation {
+      /* 1200px centered content container */
+      .container {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        box-sizing: border-box;
+        z-index: 3;
+        color: white;
+      }
+
+      /*I used AI here to create circle buttons and change direction of the arrow depending on what slide it's on*/
+
+      .navigation label {
         position: fixed;
-        bottom: 30px;
-        left: 50%;
-        transform: translateX(-50%);
-        display: flex;
-        gap: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 75px;
+        height: 75px;
+        border-radius: 50%;
+        background: #2E2F3B;
+        cursor: pointer;
         z-index: 100;
       }
 
-      .navigation label {
-        display: block;
-        background: black;
-        color: white;
-        padding: 15px 20px;
-        cursor: pointer;
-        font-size: 16px
+      .navigation label::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 25px;
+        height: 25px;
+        border-top: 5px solid white;
+        border-right: 5px solid white;
+      }
+
+      .navigation label[for="slide2"] {
+        right: max(20px, calc(50% - 580px));
+      }
+
+      .navigation label[for="slide2"]::after {
+        transform: translate(-65%, -50%) rotate(45deg);
       }
 
       .navigation label[for="slide1"] {
+        left: max(20px, calc(50% - 580px));
+      }
+
+      .navigation label[for="slide1"]::after {
+        transform: translate(-35%, -50%) rotate(-135deg);
+      }
+
+
+      #slide1:checked~.navigation label[for="slide1"] {
         display: none;
       }
-/*display only one button on slide 1*/
-      #slide2:checked~.navigation label[for="slide1"] {
-        display: block;
-      }
-      
-/*display only one button on slide 2*/
+
       #slide2:checked~.navigation label[for="slide2"] {
         display: none;
       }
-      
-      /* 1200px centered content container */
-.container {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-  box-sizing: border-box;
-  z-index: 3;
-  color: white;
-}
     </style>
   </head>
 
   <body>
+
+    <div class="container">
+      <div class="text-block1">
+        <h1> The Demure Site</h1>
+        <p>A site That's Demure <br>
+          <br>
+          <br>Ready to explore
+          <br>the Demure city?
+        </p>
+      </div>
+    </div>
 
     <input type="radio" name="slide" id="slide1" checked>
     <input type="radio" name="slide" id="slide2">
@@ -207,16 +266,11 @@
         </div>
       </div>
       <div class="block-left"></div>
-      
-      <div class="container">
-         <h1>final website testing stuff out horay</h1>
-        <p>testing testing</p>
-      </div>
     </div>
 
     <div class="navigation">
-      <label for="slide1">Previous</label>
-      <label for="slide2">Next</label>
+      <label for="slide1"></label>
+      <label for="slide2"></label>
     </div>
 
   </body>
