@@ -10,71 +10,77 @@
       body {
         background-color: #2E2F3B;
         margin: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        display: flex;
+        align-items: center;
+        height: 100vh;
       }
 
       .scroll-container {
-        display: flex;
-        gap: 0px;
         background-image: url("../apartment_img/horizontal_evening.png");
         background-color: #1e2948;
         background-size: auto;
-        background-position: left center;
-        background-attachment: local;
+        background-position: left top;
         background-repeat: no-repeat;
-        align-items: center;
-        height: 100hv;
+        height: 1000px;
         width: 2172px;
         box-sizing: border-box;
-        margin: auto auto;
-        overflow-x: auto;
-        overflow-y: hidden;
-        flex: 0, 0;
+        margin: 0 auto;
+        flex: 0 0 auto;
+        position: relative;
       }
 
-       .card-spacing {
-        flex: 0 0 auto;
-        width: 2172px;
-        height: 2px;
-        background: none;
-        color: white;
-        margin: auto auto;
+      .intitem{
+        position: absolute;
       }
-       .card-lamp {
-        flex: 0 0 auto;
+      
+      .intitem span{
+        position: absolute;
+        top: 100%;
+        left: 0;
+        padding: 10px 16px;
+        color: white;
+        opacity: 0;
+        white-space: nowrap;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+      }
+      
+      .intitem:hover span{
+        opacity: 1;
+      }
+      
+        .card-lamp {
+        left: 110px;
         width: 150px;
         height: 210px;
-        background: #000000B3;
-        color: white;
-        margin: auto auto;
-        margin-top: 250px;
-        margin-left: 120px; 
+        top: 310px;
       }
        .card-window {
-        flex: 0 0 auto;
-        width: 200px;
-        height: 100px;
-        background: #000000B3;
-        color: white;
-        margin-top: 100px;
-        margin-left: -500px;
+        left: 430px;
+        top: 100px;
+        width: 1100px;
+        height: 300px;
         }
         .card-balcony {
-        flex: 0 0 auto;
-        width: 50px;
-        height: 60px;
-        background: #000000B3;
-        color: white;
-        margin-top: 30px;
+       left: 1570px;
+        top: 150px;
+        width: 350px;
+        height: 300px;
 
       }
+      
+      
     </style>
   </head>
   <body>
     <div class="scroll-container">
-      <div class="card-space"></div>
-      <div class="card-lamp"><span>lamp</span></div>
-      <div class="card-window"><span>window</span></div>
-      <div class="card-balcony"><span>balcony</span></div>
+      
+      <div class="card-lamp intitem"><span>this is a <i>veryyy <br>demureee </i>    lamp</span></div>
+      <div class="card-window intitem"><span>Heyyyy this view is also <i> very very veryyyy very very very very very demureeeeeeee</i></span></div>
+      <div class="card-balcony intitem"><span>woah look at the balconey view!<br>balcoye<br> bolcany<br>arggg you get the point</span></div>
+      
 
     </div>
   </body>
