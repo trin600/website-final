@@ -4,8 +4,7 @@
     <meta charset="UTF-8">
     <title>Final Website</title>
     <!-- Created by Trinity Lee on December 02 2026 -->
-
-
+    <!-- AI WAS USED IN CREATION OF THIS WEBSITE-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Cherry+Bomb+One&display=swap" rel="stylesheet">
@@ -25,7 +24,7 @@
         font-size: 5vmin;
         font-family: "Caveat", cursive;
         font-optical-sizing: auto;
-        font-weight: <weight>;
+        font-weight: 400;
         font-style: normal;
         margin-top: -30px
       }
@@ -37,8 +36,7 @@
       }
 
       /*I used AI to look up how to group and move different text type together */
-      .text-block1
-       {
+      .text-block1 {
         margin-top: 50px;
         margin-left: 200px;
         opacity: 0;
@@ -46,9 +44,8 @@
 
         transition: opacity 0.6s ease, visibility 0s linear 0.6s;
       }
-      
-      .text-block2
-       {
+
+      .text-block2 {
         margin-top: 100px;
         margin-left: 200px;
         opacity: 0;
@@ -56,7 +53,62 @@
 
         transition: opacity 0.6s ease, visibility 0s linear 0.6s;
       }
-      
+
+      .menu {
+        position: fixed;
+        top: 0px;
+        z-index: 100;
+        margin-left: 1440;
+        font-size: 2.5vmin;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+      }
+
+      .menu-title {
+        background: #000000B3;
+        padding: 18px 24px;
+        text-transform: uppercase;
+        cursor: pointer;
+        color: white;
+      }
+
+      .menu ul {
+        position: absolute;
+        top: 100%;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        min-width: 100%;
+        background: #000000B3;
+        visibility: hidden;
+
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s;
+      }
+
+      .menu li a {
+        display: block;
+        padding: 20px 40px;
+        color: white;
+        text-decoration: none;
+        text-transform: uppercase;
+        white-space: nowrap
+      }
+
+      .menu li a:hover {
+        background: #000000B3;
+
+      }
+
+      .menu:hover ul,
+      .menu:focus-within ul {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+      }
 
       .slides {
         display: flex;
@@ -162,6 +214,12 @@
         background-position: 100% 0;
       }
 
+      #slide2:checked~.menu {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.6s ease 2s;
+      }
+
       .slides img {
         width: 50%;
         height: 100%;
@@ -186,9 +244,8 @@
         display: none;
       }
 
-      #slide2:checked~.slider .slides
-      {
-      transform: translateX(-50%);
+      #slide2:checked~.slider .slides {
+        transform: translateX(-50%);
       }
 
       /* 1200px centered content container */
@@ -286,42 +343,53 @@
 
 
 
-      <div class="video-container">
+        <div class="video-container">
 
-        <video autoplay muted loop preload="auto">
-          <source src="home_img/animated_rain.mp4" type="video/mp4">
-        </video>
+          <video autoplay muted loop preload="auto">
+            <source src="home_img/animated_rain.mp4" type="video/mp4">
+          </video>
 
+        </div>
       </div>
-    </div>
-    <div class="block-left"></div>
+      <div class="block-left"></div>
 
 
-    <div class="container">
-      <div class="text-block1">
-        <h1> The Demure Site</h1>
-        <p>A site That's Demure <br>
-          <br>
-          <br>Ready to explore
-          <br>the Demure city?
-        </p>
-      </div>
-    </div>
-
-    
       <div class="container">
-      <div class="text-block2">
-        <h1> GBDA 228</h1>
-        <p>Final Website
-        </p>
+        <div class="text-block1">
+          <h1> The Demure Site</h1>
+          <p>A site That's Demure <br>
+            <br>
+            <br>Ready to explore
+            <br>the Demure city?
+          </p>
+        </div>
       </div>
-    </div>
+
+
+      <div class="container">
+        <div class="text-block2">
+          <h1> GBDA 228</h1>
+          <p>Final Website
+          </p>
+        </div>
+      </div>
     </div>
 
     <div class="navigation">
       <label for="slide1"></label>
       <label for="slide2"></label>
     </div>
+
+    <nav class="menu">
+      <div class="menu-title">Places to Explore</div>
+      <ul>
+        <li><a href="#">Home Page</a></li>
+        <li><a href="#">Apartment</a></li>
+        <li><a href="#">Balcony</a></li>
+        <li><a href="#">City View</a></li>
+        <li><a href="#">About the website</a></li>
+      </ul>
+    </nav>
 
   </body>
 
