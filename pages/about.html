@@ -1,621 +1,535 @@
-
 <!DOCTYPE html>
 <html lang="en-ca">
-<head>
-  <meta charset="UTF-8">
-  <title>About the Website</title>
-  <!-- Created by Trinity Lee on December 08 2026 -->
-
-  <!-- AI-assisted: CSS layout, typography, hover effects,
-       transitions and page structure. Original writing,
-       design direction and content selected by the author. -->
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=Bungee+Hairline&family=Chilanka&display=swap" rel="stylesheet">
-
-  <style>
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      background: #1D1D1D;
-      color: #E0DCD1;
-      background-image: url("../about_img/background.jpg");
-      background-attachment: fixed;
-      background-size: cover;
-      background-position: center;
-      animation: page-in 1s ease both;
-    }
-
-    /* MAIN PAGE CONTAINER */
-
-    .page {
-      max-width: 1200px;
-      margin: auto;
-      background: #101010;
-      overflow: hidden;
-      box-shadow: 0 0 60px #00000080;
-    }
-
-    /* NAVIGATION */
-
-    .menu {
-      position: fixed;
-      top: 0;
-      right: 8%;
-      z-index: 100;
-      width: 230px;
-      font-family: "Chilanka", cursive;
-      font-size: 15px;
-    }
-
-    .menu-title {
-      background: #000000D9;
-      padding: 18px 25px;
-      cursor: pointer;
-      text-transform: uppercase;
-    }
-
-    .menu ul {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      background: #000000D9;
-      visibility: hidden;
-      opacity: 0;
-      transform: translateY(-10px);
-      transition: 0.3s ease;
-    }
-
-    .menu:hover ul,
-    .menu:focus-within ul {
-      visibility: visible;
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .menu li a {
-      display: block;
-      padding: 18px 30px;
-      color: white;
-      text-decoration: none;
-      text-transform: uppercase;
-    }
-
-    .menu li a:hover {
-      background: #333571;
-    }
-
-    /* INTRODUCTION */
-
-    .intro {
-      min-height: 480px;
-      padding: 130px 80px 70px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      position: relative;
-      background:
-        linear-gradient(90deg, #080808E8, #08080866),
-        url("../about_img/background.jpg") center/cover;
-    }
-
-    .intro small {
-      font-family: "Chilanka", cursive;
-      letter-spacing: 4px;
-      color: #B5A9C9;
-    }
-
-    .intro h1 {
-      font-family: "Bungee Hairline", sans-serif;
-      font-size: clamp(55px, 8vw, 105px);
-      line-height: 1.1;
-      font-weight: 600;
-      margin: 25px 0;
-    }
-
-    .intro p {
-      font-family: "Chilanka", cursive;
-      font-size: 18px;
-      color: #C8C1B7;
-      max-width: 480px;
-      line-height: 1.8;
-    }
-
-    .intro .page-number {
-      position: absolute;
-      right: 60px;
-      bottom: 35px;
-      color: #B5A9C9;
-      font-family: "Chilanka", cursive;
-      letter-spacing: 3px;
-    }
-
-    /* GENERAL SECTIONS */
-
-    .content {
-      padding: 80px;
-    }
-
-    .section-label {
-      font-family: "Chilanka", cursive;
-      color: #A99ABD;
-      letter-spacing: 3px;
-      font-size: 13px;
-      margin-bottom: 20px;
-    }
-
-    .section-title {
-      font-family: "Bungee Hairline", sans-serif;
-      font-size: 52px;
-      font-weight: 600;
-      margin: 0 0 25px;
-    }
-
-    .section-text {
-      font-family: "Chilanka", cursive;
-      font-size: 17px;
-      line-height: 2;
-      color: #C9C4BC;
-    }
-
-    .divider {
-      height: 1px;
-      background: #49443F;
-      margin: 70px 0;
-    }
-
-    /* IMAGE AND TEXT LAYOUT */
-
-    .story {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 65px;
-      margin-bottom: 80px;
-    }
-
-    .story.reverse .story-image {
-      order: -1;
-    }
-
-    .story-image {
-      position: relative;
-      overflow: hidden;
-      height: 430px;
-      border-radius: 4px;
-    }
-
-    .story-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.8s ease;
-    }
-
-    .story-image:hover img {
-      transform: scale(1.08);
-    }
-
-    .image-caption {
-      font-family: "Chilanka", cursive;
-      font-size: 12px;
-      color: #A99ABD;
-      margin-top: 12px;
-      letter-spacing: 1px;
-    }
-
-    /* REMEMBER SECTION */
-
-    .remember {
-      text-align: center;
-      padding: 100px 60px;
-      background: #191919;
-      position: relative;
-    }
-
-    .remember h2 {
-      font-family: "Bungee Hairline", sans-serif;
-      font-size: clamp(45px, 6vw, 75px);
-      line-height: 1.3;
-      font-weight: 600;
-      margin: 25px auto;
-      max-width: 900px;
-    }
-
-    .remember p {
-      font-family: "Chilanka", cursive;
-      font-size: 17px;
-      line-height: 2;
-      max-width: 650px;
-      margin: auto;
-      color: #C9C4BC;
-    }
-
-    .remember .closing {
-      color: #A99ABD;
-      font-size: 14px;
-      letter-spacing: 3px;
-      margin-top: 45px;
-    }
-
-    /* WEBSITE DIRECTORY */
-
-    .details {
-      padding: 80px;
-    }
-
-    .details h2 {
-      font-family: "Bungee Hairline", sans-serif;
-      font-size: 45px;
-      font-weight: 600;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 30px;
-      font-family: "Chilanka", cursive;
-      color: #D8D1C8;
-    }
-
-    th, td {
-      padding: 20px 15px;
-      text-align: left;
-      border-bottom: 1px solid #49443F;
-    }
-
-    th {
-      color: #B5A9C9;
-      letter-spacing: 2px;
-      font-size: 12px;
-    }
-
-    tr {
-      transition: background 0.3s ease;
-    }
-
-    tbody tr:hover {
-      background: #25232B;
-    }
-
-    /* LINKS */
-
-    a:link {
-      color: #B5A9C9;
-    }
-
-    a:visited {
-      color: #9D8BAF;
-    }
-
-    a:hover {
-      color: white;
-    }
-
-    a:active {
-      color: #E8BCA7;
-    }
-
-    .details p {
-      font-family: "Chilanka", cursive;
-      line-height: 2;
-    }
-
-    /* FOOTER */
-
-    footer {
-      padding: 35px 80px;
-      background: #080808;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: "Chilanka", cursive;
-      color: #9D958A;
-      font-size: 13px;
-    }
-
-    /* PAGE ANIMATION */
-
-    @keyframes page-in {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
+  <head>
+    <meta charset="UTF-8">
+    <title>About the Website</title>
+    <!-- Created by Trinity Lee on December 08 2026 -->
+    <!-- AI-assisted: AI was used during development to help refine and troubleshoot parts of the CSS, including layout, 
+    typography, hover effects and transitions. The original concept, creative direction and content came from my own ideas. 
+    Specific areas of AI assistance are identified in the comments below. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee+Hairline&family=Chilanka&display=swap" rel="stylesheet">
+    <style>
+      * {
+        box-sizing: border-box;
       }
 
-      to {
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: #1D1D1D;
+        color: #E0DCD1;
+        background-image: url("../about_img/background.jpg");
+        background-attachment: fixed;
+        background-size: cover;
+        background-position: center;
+        animation: page-in 1s ease both;
+      }
+
+      /* MAIN PAGE CONTAINER */
+      /* AI-assisted: Helped refine the centered page container, including its maximum width, background and overall layout. */
+      .page {
+        max-width: 1200px;
+        margin: auto;
+        background: #101010;
+        overflow: hidden;
+        box-shadow: 0 0 60px #00000080;
+      }
+
+      /* LINKS */
+      a:link {
+        color: #B5A9C9;
+      }
+
+      a:visited {
+        color: #9D8BAF;
+      }
+
+      a:hover {
+        color: white;
+      }
+
+      a:active {
+        color: #E8BCA7;
+      }
+
+      .details p {
+        font-family: "Chilanka", cursive;
+        line-height: 2;
+      }
+
+      /* NAVIGATION */
+      .menu {
+        position: fixed;
+        top: 0;
+        right: 8%;
+        z-index: 100;
+        width: 230px;
+        font-family: "Chilanka", cursive;
+        font-size: 15px;
+      }
+
+      .menu-title {
+        background: #000000D9;
+        padding: 18px 25px;
+        cursor: pointer;
+        text-transform: uppercase;
+      }
+
+      .menu ul {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        background: #000000D9;
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: 0.3s ease;
+      }
+
+      .menu:hover ul,
+      .menu:focus-within ul {
+        visibility: visible;
         opacity: 1;
         transform: translateY(0);
       }
-    }
 
-    /* SMALLER SCREENS */
+      .menu li a {
+        display: block;
+        padding: 18px 30px;
+        color: white;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
 
-    @media (max-width: 750px) {
+      .menu li a:hover {
+        background: #333571;
+      }
 
+      /* INTRODUCTION */
+      /* AI-assisted: Helped develop the introduction section's flexbox layout, spacing and background gradient. */
       .intro {
-        padding: 130px 30px 70px;
+        min-height: 480px;
+        padding: 130px 80px 70px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        background:
+          linear-gradient(90deg, #080808E8, #08080866),
+          url("../about_img/background.jpg") center/cover;
       }
 
-      .content,
-      .details {
-        padding: 40px 25px;
+      .intro small {
+        font-family: "Chilanka", cursive;
+        letter-spacing: 4px;
+        color: #B5A9C9;
       }
 
-      .story {
-        grid-template-columns: 1fr;
-        gap: 25px;
+      .intro h1 {
+        font-family: "Bungee Hairline", sans-serif;
+        font-size: clamp(55px, 8vw, 105px);
+        line-height: 1.1;
+        font-weight: 600;
+        margin: 25px 0;
       }
 
-      .story.reverse .story-image {
-        order: 0;
+      .intro p {
+        font-family: "Chilanka", cursive;
+        font-size: 18px;
+        color: #C8C1B7;
+        max-width: 480px;
+        line-height: 1.8;
       }
 
-      .story-image {
-        height: 300px;
+      .intro .page-number {
+        position: absolute;
+        right: 60px;
+        bottom: 35px;
+        color: #B5A9C9;
+        font-family: "Chilanka", cursive;
+        letter-spacing: 3px;
+      }
+
+      /* GENERAL SECTIONS */
+      .content {
+        padding: 80px;
+      }
+
+      .section-label {
+        font-family: "Chilanka", cursive;
+        color: #A99ABD;
+        letter-spacing: 3px;
+        font-size: 13px;
+        margin-bottom: 20px;
       }
 
       .section-title {
-        font-size: 40px;
+        font-family: "Bungee Hairline", sans-serif;
+        font-size: 52px;
+        font-weight: 600;
+        margin: 0 0 25px;
+      }
+
+      .section-text {
+        font-family: "Chilanka", cursive;
+        font-size: 17px;
+        line-height: 2;
+        color: #C9C4BC;
+      }
+
+      .divider {
+        height: 1px;
+        background: #49443F;
+        margin: 70px 0;
+      }
+
+      /* IMAGE AND TEXT LAYOUT */
+      .story {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 65px;
+        margin-bottom: 80px;
+      }
+
+      /* AI-assisted: Helped implement the image zoom effect and smooth hover transition. */
+      .story-image {
+        position: relative;
+        overflow: hidden;
+        height: 430px;
+        border-radius: 4px;
+      }
+
+      .story.reverse .story-image {
+        order: -1;
+      }
+
+      .story-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.8s ease;
+      }
+
+      .story-image:hover img {
+        transform: scale(1.08);
+      }
+
+      .image-caption {
+        font-family: "Chilanka", cursive;
+        font-size: 12px;
+        color: #A99ABD;
+        margin-top: 12px;
+        letter-spacing: 1px;
       }
 
       .remember {
-        padding: 70px 25px;
+        text-align: center;
+        padding: 100px 60px;
+        background: #191919;
+        position: relative;
       }
 
-      .menu {
-        right: 10px;
-        width: 190px;
+      .remember h2 {
+        font-family: "Bungee Hairline", sans-serif;
+        font-size: clamp(45px, 6vw, 75px);
+        line-height: 1.3;
+        font-weight: 600;
+        margin: 25px auto;
+        max-width: 900px;
       }
 
-      footer {
-        padding: 30px 25px;
-        flex-direction: column;
-        gap: 15px;
+      .remember p {
+        font-family: "Chilanka", cursive;
+        font-size: 17px;
+        line-height: 2;
+        max-width: 650px;
+        margin: auto;
+        color: #C9C4BC;
+      }
+
+      .remember .closing {
+        color: #A99ABD;
+        font-size: 14px;
+        letter-spacing: 3px;
+        margin-top: 45px;
+      }
+
+      /* WEBSITE DIRECTORY */
+      .details {
+        padding: 80px;
+      }
+
+      .details h2 {
+        font-family: "Bungee Hairline", sans-serif;
+        font-size: 45px;
+        font-weight: 600;
       }
 
       table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 30px;
+        font-family: "Chilanka", cursive;
+        color: #D8D1C8;
+      }
+
+      th,
+      td {
+        padding: 20px 15px;
+        text-align: left;
+        border-bottom: 1px solid #49443F;
+      }
+
+      th {
+        color: #B5A9C9;
+        letter-spacing: 2px;
         font-size: 12px;
       }
 
-      th, td {
-        padding: 12px 6px;
+      tr {
+        transition: background 0.3s ease;
       }
-    }
 
-  </style>
-</head>
+      tbody tr:hover {
+        background: #25232B;
+      }
 
-<body>
+      /* FOOTER */
+      footer {
+        padding: 35px 80px;
+        background: #080808;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: "Chilanka", cursive;
+        color: #9D958A;
+        font-size: 13px;
+      }
 
-  <nav class="menu">
-    <div class="menu-title" tabindex="0">About the Website</div>
+      /* PAGE ANIMATION */
+      @keyframes page-in {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
 
-    <ul>
-      <li><a href="../index.html">Home Page</a></li>
-      <li><a href="apartment.html">Apartment</a></li>
-      <li><a href="view.html">Balcony</a></li>
-    </ul>
-  </nav>
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
 
-  <main class="page">
+      /* SMALLER SCREENS */
+      /* AI-assisted: Helped adjust the layout for smaller screens using responsive CSS. */
+      @media (max-width: 750px) {
+        .intro {
+          padding: 130px 30px 70px;
+        }
 
-    <!-- INTRODUCTION -->
+        .content,
+        .details {
+          padding: 40px 25px;
+        }
 
-    <header class="intro">
-      <small>THE DEMURE SITE / 04</small>
+        .story {
+          grid-template-columns: 1fr;
+          gap: 25px;
+        }
 
-      <h1>ABOUT<br>THIS PLACE.</h1>
+        .story-image {
+          height: 300px;
+        }
 
-      <p>
-        A little experiment in creativity, memory,
-        atmosphere and the places we call home.
-      </p>
+        .story.reverse .story-image {
+          order: 0;
+        }
 
-      <span class="page-number">01 — 04</span>
-    </header>
+        .section-title {
+          font-size: 40px;
+        }
 
-    <!-- PURPOSE -->
+        .remember {
+          padding: 70px 25px;
+        }
 
-    <section class="content">
+        .menu {
+          right: 10px;
+          width: 190px;
+        }
 
-      <div class="story">
+        footer {
+          padding: 30px 25px;
+          flex-direction: column;
+          gap: 15px;
+        }
 
-        <div>
-          <div class="section-label">01 — THE IDEA</div>
+        table {
+          font-size: 12px;
+        }
 
-          <h2 class="section-title">PURPOSE</h2>
-
-          <p class="section-text">
-            The only purpose for this website is to test my
-            creativity to the limits. I wanted the website to
-            mainly focus on the different functionality of
-            each page, but before I got to that, I needed a setting.
-          </p>
-        </div>
-
-        <div>
-          <div class="story-image">
-            <img
-              src="../about_img/falling.jpg"
-              alt="Stars falling from the sky"
-              width="600"
-              height="430">
+        th,
+        td {
+          padding: 12px 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="menu">
+      <div class="menu-title" tabindex="0">About the Website</div>
+      <ul>
+        <li><a href="../index.html">Home Page</a></li>
+        <li><a href="apartment.html">Apartment</a></li>
+        <li><a href="view.html">Balcony</a></li>
+      </ul>
+    </nav>
+    <main class="page">
+      <!-- INTRODUCTION -->
+      <header class="intro">
+        <small>THE DEMURE SITE / 04</small>
+        <h1>ABOUT<br>THIS PLACE.</h1>
+        <p>
+          A little experiment in creativity, memory,
+          atmosphere and the places we call home.
+        </p>
+        <span class="page-number"></span>
+      </header>
+      <!-- PURPOSE -->
+      <section class="content">
+        <div class="story">
+          <div>
+            <div class="section-label">01 — THE IDEA</div>
+            <h2 class="section-title">PURPOSE</h2>
+            <p class="section-text">
+              The only purpose for this website is to test my
+              creativity to the limits. I wanted the website to
+              mainly focus on the different functionality of
+              each page, but before I got to that, I needed a setting.
+            </p>
           </div>
-
-          <div class="image-caption">
-            FIG 01. — A PLACE BETWEEN REALITY AND MEMORY
+          <div>
+            <div class="story-image">
+              <img src="../about_img/falling.jpg" alt="Stars falling from the sky" width="600" height="430">
+            </div>
+            <div class="image-caption">
+              FIG 01. — A PLACE BETWEEN REALITY AND MEMORY
+            </div>
           </div>
         </div>
-
-      </div>
-
-      <div class="divider"></div>
-
-      <!-- CREATION -->
-
-      <div class="story reverse">
-
-        <div>
-          <div class="section-label">02 — WHERE IT STARTED</div>
-
-          <h2 class="section-title">CREATION</h2>
-
-          <p class="section-text">
-            I needed something for the website to be about,
-            so I went back to the city and touched some grass.
-            And I saw a sunset. Maybe it was because I was
-            lacking sleep, stressed from assignments, or
-            maybe just homesick, but that sunset made me
-            think and appreciate the things I had around me,
-            and how I got here.
-          </p>
-        </div>
-
-        <div>
-          <div class="story-image">
-            <img
-              src="../about_img/stars.jpg"
-              alt="Night sky full of stars"
-              width="600"
-              height="430">
+        <div class="divider"></div>
+        <!-- CREATION -->
+        <div class="story reverse">
+          <div>
+            <div class="section-label">02 — WHERE IT STARTED</div>
+            <h2 class="section-title">CREATION</h2>
+            <p class="section-text">
+              I needed something for the website to be about,
+              so I went back to the city and touched some grass.
+              And I saw a sunset. Maybe it was because I was
+              lacking sleep, stressed from assignments, or
+              maybe just homesick, but that sunset made me
+              think and appreciate the things I had around me,
+              and how I got here.
+            </p>
           </div>
-
-          <div class="image-caption">
-            FIG 02. — SOMETHING WORTH REMEMBERING
+          <div>
+            <div class="story-image">
+              <img src="../about_img/stars.jpg" alt="Night sky full of stars" width="600" height="430">
+            </div>
+            <div class="image-caption">
+              FIG 02. — SOMETHING WORTH REMEMBERING
+            </div>
           </div>
         </div>
-
-      </div>
-
-    </section>
-
-    <!-- REMEMBER -->
-
-    <section class="remember">
-
-      <div class="section-label">03 — A FINAL THOUGHT</div>
-
-      <h2>REMEMBER</h2>
-
-      <p>
-        I wanted to make something different, something
-        to remember. If I was going to use AI for something,
-        I better pour my soul into it and work twice as hard
-        into something I could be proud of.
-      </p>
-
-      <h2>
-        HOW LUCKY AM I THAT SOME THINGS DIDN'T WORK OUT.
-      </h2>
-
-      <div class="closing">
-        SOME THINGS ARE BETTER LEFT AS MEMORIES.
-      </div>
-
-    </section>
-
-    <!-- PROJECT DETAILS -->
-
-    <section class="details">
-
-      <div class="section-label">04 — EXPLORE THE PROJECT</div>
-
-      <h2>WEBSITE DIRECTORY</h2>
-
-      <p class="section-text">
-        Four different spaces, each with its own
-        atmosphere and way of interacting.
-      </p>
-
-      <table>
-
-        <thead>
-          <tr>
-            <th>PAGE</th>
-            <th>DESCRIPTION</th>
-            <th>INTERACTION</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          <tr>
-            <td>Home</td>
-            <td>Introduction to the city</td>
-            <td>Image slideshow</td>
-          </tr>
-
-          <tr>
-            <td>Apartment</td>
-            <td>Explore the apartment</td>
-            <td>Interactive objects</td>
-          </tr>
-
-          <tr>
-            <td>Balcony</td>
-            <td>Look out into the city</td>
-            <td>Changing time and atmosphere</td>
-          </tr>
-
-          <tr>
-            <td>About</td>
-            <td>The story behind the project</td>
-            <td>Editorial layout</td>
-          </tr>
-        </tbody>
-
-      </table>
-
-      <div class="divider"></div>
-
-      <h2>FURTHER READING</h2>
-
-      <p>
-        Interested in learning more about HTML?
-        Visit
-        <a href="https://www.w3schools.com/html/"
-           target="_blank"
-           rel="noopener noreferrer">
-          HTML learning resources
-        </a>.
-      </p>
-
-      <p>
-        Have questions about the project?
-        <a href="mailto:YOUR_EMAIL@uwaterloo.ca">
-          Get in touch.
-        </a>
-      </p>
-
-    </section>
-
-    <!-- FOOTER -->
-
-    <footer>
-
-      <span>THE DEMURE SITE</span>
-
-      <span>AN EXPERIMENT IN CREATIVITY</span>
-
-      <span>2026</span>
-
-    </footer>
-
-  </main>
-
-</body>
+      </section>
+      <!-- REMEMBER -->
+      <section class="remember">
+        <div class="section-label">03 — A FINAL THOUGHT</div>
+        <h2>REMEMBER</h2>
+        <p>
+          I wanted to make something different, something
+          to remember. If I was going to use AI for something,
+          I better pour my soul into it and work twice as hard
+          into something I could be proud of.
+        </p>
+        <h2>
+          HOW LUCKY AM I THAT SOME THINGS DIDN'T WORK OUT.
+        </h2>
+        <div class="closing">
+          SOME THINGS ARE BETTER LEFT AS MEMORIES.
+        </div>
+      </section>
+      <!-- PROJECT DETAILS -->
+      <section class="details">
+        <div class="section-label">04 — EXPLORE THE PROJECT</div>
+        <h2>WEBSITE DIRECTORY</h2>
+        <p class="section-text">
+          Four different spaces, each with its own
+          atmosphere and way of interacting.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>PAGE</th>
+              <th>DESCRIPTION</th>
+              <th>INTERACTION</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Home</td>
+              <td>Introduction to the city</td>
+              <td>Image slideshow</td>
+            </tr>
+            <tr>
+              <td>Apartment</td>
+              <td>Explore the apartment</td>
+              <td>Interactive objects</td>
+            </tr>
+            <tr>
+              <td>Balcony</td>
+              <td>Look out into the city</td>
+              <td>Changing time and atmosphere</td>
+            </tr>
+            <tr>
+              <td>About</td>
+              <td>The story behind the project</td>
+              <td>Editorial layout</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="divider"></div>
+        <h2>Created</h2>
+        <p>
+          Created by
+          <a href="https://www.instagram.com/trinimatic.archives/" target="_blank" rel="noopener noreferrer">
+            Trinimatic.archives
+          </a>.
+        </p>
+        <p>
+          Have questions about the project?
+          <a href="mailto:t267lee@uwaterloo.ca">
+            Get in touch.
+          </a>
+        </p>
+      </section>
+      <!-- FOOTER -->
+      <footer>
+        <span>THE DEMURE SITE</span>
+        <span>AN EXPERIMENT IN CREATIVITY</span>
+        <span>2026</span>
+      </footer>
+    </main>
+  </body>
 </html>
