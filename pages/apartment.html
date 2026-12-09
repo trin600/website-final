@@ -7,16 +7,20 @@
     <!-- AI WAS USED IN CREATION OF THIS WEBSITE-->
     
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Cherry+Bomb+One&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chilanka&display=swap" rel="stylesheet">
 
     <style>
       body {
-        background-color: #2E2F3B;
+        background-color: #000000;
         margin: 0;
         overflow-x: auto;
         overflow-y: hidden;
         display: flex;
         align-items: center;
         height: 100vh;
+        animation: page-in 0.8s ease both;
       }
       
       :root{
@@ -109,6 +113,68 @@
 
       }
       
+       .menu {
+        position: fixed;
+        top: 0px;
+        z-index: 100;
+        right: 0;
+        margin-right: 300px;
+        font-size: 15px;
+        font-family: "Chilanka", cursive;
+        font-weight: 400;
+        font-style: normal;
+        width: 230px;
+      }
+
+      .menu-title {
+        background: #000000B3;
+        padding: 20px 40px;
+        text-transform: uppercase;
+        cursor: pointer;
+        color: white;
+      }
+
+      .menu ul {
+        position: absolute;
+        top: 100%;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        min-width: 100%;
+        background: #000000B3;
+        visibility: hidden;
+
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s;
+      }
+
+      .menu li a {
+        display: block;
+        padding: 20px 40px;
+        color: white;
+        text-decoration: none;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .menu li a:hover {
+        background: #333571;
+
+      }
+
+      .menu:hover ul,
+      .menu:focus-within ul {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+      }
+      
+      @keyframes page-in{
+        0% {opacity: 0;}
+      }
+      
       
     </style>
   </head>
@@ -121,7 +187,19 @@
       <div class="card-window intitem"><span>Heyyyy this view is also <i> very very veryyyy very very very very very demureeeeeeee</i></span></div>
       <a href="pages/balcony.html" class="card-balcony intitem"><span>woah look at the balconey view!<br>balcoye<br> bolcany<br>arggg you get the point</span></a>
       
-
+      
     </div>
+    
+    <nav class="menu">
+      <div class="menu-title">Apartment</div>
+      <ul>
+        <li><a href="../index.html">Home Page</a></li>
+        <li><a href="pages/balcony_view.html">Balcony</a></li>
+        <li><a href="#">City View</a></li>
+        <li><a href="pages/about.html">About the website</a></li>
+      </ul>
+    </nav>
+    
+    
   </body>
 </html>

@@ -36,7 +36,8 @@
       body {
         margin: 0;
         overflow: hidden;
-        background-color: #333571;
+        background-color: #000000;
+        animation: page-in 0.8s ease both;
       }
 
       /*I used AI to look up how to group and move different text type together */
@@ -333,6 +334,10 @@
         visibility: visible;
         transition: opacity 0.6s ease 2s;
       }
+      
+      @keyframes page-in {
+  from { opacity: 0; }
+}
     </style>
   </head>
 
