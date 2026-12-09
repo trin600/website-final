@@ -3,17 +3,23 @@
   <head>
     <meta charset="UTF-8">
     <title>The Apartment</title>
-  <!-- AI-assisted: ChatGPT and Claude were used during development to troubleshoot
+   <!-- AI-assisted: ChatGPT and Claude were used during development to troubleshoot
   HTML and CSS issues, understand code, and assist with specific elements such as
   slideshow transitions, navigation interactions, hover effects, gradients,
-  and image editing. The original website concept, overall layout, structure,
-  creative direction, and content were developed by me. Specific instances
-  of AI-assisted code are identified in the comments throughout the project.-->
+  and image editing. The website concept, images, content, and my design
+  adjustments are my own. For this page, Claude wrote the first version of the
+  HTML structure, most of the CSS and the JavaScript in response to my prompts,
+  and I adjusted the values. Specific instances of AI-assisted code are
+  identified in the comments throughout the page.-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Cherry+Bomb+One&family=Chilanka&display=swap" rel="stylesheet">
-
+    
     <style>
+      /* AI-assisted — Claude: 
+      asked for an animation when switching pages, and for the
+      image to move with the cursor. Claude supplied the fade-in "animation" line and
+      "overflow: hidden" (hides the scrollbars caused by the zoomed picture). */
       body {
         background-color: #121212;
         margin: 0;
@@ -25,7 +31,9 @@
         display: none;
       }
 
-
+      /* AI-assisted — Claude:
+      asked how to make the image move with the cursor.
+      The picture is scaled to 110% so there is spare picture to move around. */
       .scene {
         height: 100vh;
         overflow: hidden;
@@ -41,7 +49,10 @@
         object-fit: cover;
       }
 
-
+      /* AI-assisted — Claude:
+      asked for a button that switches the image from evening
+      to night. The night picture sits on top of the evening one and fades in when the
+      checkbox is checked. */
       .night {
         position: absolute;
         top: 0;
@@ -55,6 +66,11 @@
       }
 
       /* evening / night button */
+      /* AI-assisted — Claude. Same prompt as above. 
+      Claude supplied the label button and the
+      text that changes using ::before and :checked. 
+      The colours, text, font, size and
+       placement were adjusted by me. */
       .time-button {
         position: fixed;
         bottom: 30px;
@@ -76,7 +92,13 @@
       #time-toggle:checked ~ .time-button::before {
         content: "switch to evening";
       }
-
+      
+      
+      /* AI-assisted — Claude:
+      Helped develop the dropdown navigation and
+      its hover and focus interactions using CSS visibility,
+      opacity and transform transitions. The visual styling, 
+      block display, typography, and placement were adjusted by me. */
       .menu {
         position: fixed;
         top: 0;
@@ -142,6 +164,11 @@
   </head>
 
   <body>
+    
+     <!-- AI-assisted — Claude:
+     asked for a button that switches the image from evening
+    to night. Claude supplied the checkbox + label structure and the stacked images.
+    The pictures and the menu items are mine. -->
     <input type="checkbox" id="time-toggle">
 
     <div class="scene">
@@ -159,13 +186,17 @@
         <li><a href="../pages/about.html">About the website</a></li>
       </ul>
     </nav>
-
+    
+    <!-- AI-assisted — Claude. 
+     asked for the image to move with the cursor, then asked
+    to reverse the direction (the negative numbers). Claude wrote this script. It is not
+    copied from an outside website. -->
     <script>
       const scene = document.querySelector(".scene");
 
       document.addEventListener("mousemove", (e) => {
-        const x = (e.clientX / window.innerWidth - 0.5) * 2;   /* -1 at the left edge, +1 at the right */
-        const y = (e.clientY / window.innerHeight - 0.5) * 2;  /* -1 at the top, +1 at the bottom */
+        const x = (e.clientX / window.innerWidth - 0.5) * 2;  
+        const y = (e.clientY / window.innerHeight - 0.5) * 2;  
         scene.style.transform = `translate(${x * -3}%, ${y * -3}%) scale(1.1)`;
       });
     </script>

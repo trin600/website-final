@@ -4,20 +4,15 @@
     <meta charset="UTF-8">
     <title>Final Website</title>
     <!-- Created by Trinity Lee on December 02 2026 -->
-    <!-- AI-assisted: ChatGPT and Claude were used during development to troubleshoot
-    HTML and CSS issues, understand code, and assist with specific elements such as
-    slideshow transitions, navigation interactions, hover effects, gradients,
-    and image editing. The original website concept, overall layout, structure,
-    creative direction, and content were developed by me. Specific instances
-    of AI-assisted code are identified in the comments throughout the project.-->
+   <!-- AI-assisted: ChatGPT and Claude were used during development to troubleshoot
+    HTML and CSS issues, understand code, and create specific components. The website concept,
+    images, content and the basic slideshow structure were developed by me. Claude wrote the
+    transition effects (gradient overlay, growing text block, text fade-in), the circular
+    buttons, the dropdown menu and the page fade-in from my prompts, and I adjusted the values.
+    Specific instances are identified in the comments below. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Cherry+Bomb+One&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chilanka&display=swap" rel="stylesheet">
-
 
     <style>
       h1 {
@@ -35,7 +30,7 @@
         font-optical-sizing: auto;
         font-weight: 400;
         font-style: normal;
-        margin-top: -30px
+        margin-top: -30px;
       }
 
       body {
@@ -45,7 +40,14 @@
         animation: page-in 0.8s ease both;
       }
 
-      /*I used AI to look up how to group and move different text type together */
+      /* AI-assisted — Claude:
+      Helped explain how to group text elements and use CSS
+      margins and positioning to arrange the text within
+      the slideshow. Additionally Wrote the rules that hide each text block 
+      and fade it in when its slide is showing (opacity,
+      visibility, transitions, and the #slide1/#slide2 :checked rules further down).
+      The text, font sizes and margins are mine. Prompt: asked how to show one text on slide 1 and a
+      different text on slide 2.*/
       .text-block1 {
         margin-top: 50px;
         margin-left: 200px;
@@ -63,7 +65,13 @@
 
         transition: opacity 0.6s ease, visibility 0s linear 0.6s;
       }
-
+      
+      
+      /* AI-assisted — Claude:
+      Helped develop the dropdown navigation and
+      its hover and focus interactions using CSS visibility,
+      opacity and transform transitions. The visual styling, 
+      block display, typography, and placement were adjusted by me. */
       .menu {
         position: fixed;
         top: 0px;
@@ -101,14 +109,20 @@
         transform: translateY(-10px);
         transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s;
       }
-
+      
+      
+      /* AI-assisted — Claude:
+      Helped develop the dropdown navigation and
+      its hover and focus interactions using CSS visibility,
+      opacity and transform transitions. The visual styling, 
+      block display, typography, and placement were adjusted by me. */
       .menu li a {
         display: block;
         padding: 20px 40px;
         color: white;
         text-decoration: none;
         text-transform: uppercase;
-        white-space: nowrap
+        white-space: nowrap;
       }
 
       .menu li a:hover {
@@ -130,7 +144,11 @@
         height: 100%;
         transition: transform 2s ease;
       }
-
+      
+      /* AI-assisted — ChatGPT:
+      Helped troubleshoot the horizontal slideshow layout using
+      Flexbox, including how the two slides sit side by side
+      and transition horizontally across the screen. */
       .slider {
         width: 100%;
         height: 100vh;
@@ -138,7 +156,10 @@
         position: relative;
       }
 
-      /*Ai was used to make the sliding animation for the slides*/
+      /* AI-assisted — Claude:
+      Wrote the gradient overlay that hides the seam between the two slides, including the
+      oversized background and the background-position trick that makes it move with the
+      slideshow. Prompt: asked for a black gradient that moves across when I click Next. */
       .slider::after {
         content: "";
         position: absolute;
@@ -146,7 +167,9 @@
         pointer-events: none;
         z-index: 2;
 
-        /*I used AI to make layer 1 for smoother transition between slides and used to key frame the layers to move with the slides*/
+        /* AI-assisted — ChatGPT:
+        Helped adjust the gradient layers and background positioning
+        so the black transition moves with the slideshow. */
         background: linear-gradient(to right,
 
             transparent 35%,
@@ -211,7 +234,10 @@
         width: 80%;
         transition: width 2s ease 1.5s;
       }
-
+      
+      /* AI-assisted — ChatGPT:
+      Helped implement the initial gradient reveal animation
+      using transform: scaleX() and CSS keyframes. */
       @keyframes growOnLoad {
         0% {
           transform: scaleX(0);
@@ -227,7 +253,10 @@
 
         background-position: 100% 0;
       }
-
+      
+      /* AI-assisted — Claude: shows the menu only on slide 2. Prompt: 
+      asked for the menu to
+      appear only on the second slide. */
       #slide2:checked~.menu {
         opacity: 1;
         visibility: visible;
@@ -239,7 +268,11 @@
         height: 100%;
         object-fit: cover;
       }
-
+      
+      /* AI-assisted — Claude:
+      Helped troubleshoot video display issues and understand
+      how width, height and object-fit control the video
+      within its container. */
       .video-container {
         width: 50%;
         position: relative;
@@ -257,7 +290,10 @@
       input {
         display: none;
       }
-
+      /* AI-assisted — ChatGPT:
+      Helped implement the CSS selector that detects when
+      the second radio button is selected and moves the
+      slideshow horizontally using transform. */
       #slide2:checked~.slider .slides {
         transform: translateX(-50%);
       }
@@ -277,7 +313,10 @@
         color: white;
       }
 
-      /*I used AI here to create circle buttons and change direction of the arrow depending on what slide it's on*/
+      /* AI-assisted — Claude:
+      Helped implement the circular navigation buttons and
+      CSS arrow indicators, including changing the arrow
+      direction for the two slideshow controls. */
 
       .navigation label {
         position: fixed;
@@ -327,7 +366,9 @@
         display: none;
       }
 
-      /*I used AI to figure out how to do a fade in and out animations when clicking on the arrow*/
+      /* AI-assisted — ChatGPT:
+      Helped troubleshoot the text fade-in effect when switching
+      between slides using opacity, visibility and transitions. */
       #slide1:checked~.slider .text-block1 {
         opacity: 1;
         visibility: visible;
@@ -339,9 +380,12 @@
         visibility: visible;
         transition: opacity 0.6s ease 2s;
       }
-
+      
+      /* AI-assisted — Claude:
+      Helped implement the page entrance animation using
+      CSS keyframes and opacity to create a gradual fade-in. */
       @keyframes page-in {
-        from {
+       0% {
           opacity: 0;
         }
       }
@@ -358,7 +402,7 @@
 
     <div class="slider">
       <div class="slides">
-        <img src="home_img/home_page.jpg" alt="apartment picture. why is it called an apartment when they're build together">
+        <img src="home_img/home_page.jpg" alt="picture of an apartment during the night">
 
 
 

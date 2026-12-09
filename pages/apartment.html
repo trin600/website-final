@@ -3,13 +3,12 @@
   <head>
     <meta charset="UTF-8">
     <title>The Apartment</title>
-    <!-- Created by Trinity Lee on December 07 2026 -->
-    <!-- AI-assisted: ChatGPT and Claude were used during development to troubleshoot
-    HTML and CSS issues, understand code, and assist with specific elements such as
-    slideshow transitions, navigation interactions, hover effects, gradients,
-    and image editing. The original website concept, overall layout, structure,
-    creative direction, and content were developed by me. Specific instances
-    of AI-assisted code are identified in the comments throughout the project.-->
+   <!-- AI-assisted: ChatGPT and Claude were used during development to troubleshoot
+    HTML and CSS issues, understand code, and create specific components. The concept, content,
+    hotspot positions and wording are mine, and the apartment artwork was edited with ChatGPT.
+    Claude wrote the layout CSS that centers and scales the picture with the window, the lamp
+    click that switches the lighting, the hover text reveal and the dropdown menu from my
+    prompts, and I adjusted the values. Specific instances are identified in the comments below. -->
       
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Cherry+Bomb+One&display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,11 +38,11 @@
         --u: calc(100vh / 624);
       }
       
-      /* AI-assisted — ChatGPT:
+      /* AI-assisted — claude:
       Helped calculate the container dimensions and configure
       background sizing to preserve the image proportions while
-      filling the viewport. The aprtment image was taken off of pintrest
-      and was later expaded to have a higher width. */
+      filling the viewport. The apartment image was taken off of pinterest
+      and was later expand to have a higher width. */
       .scroll-container {
         background-image: url("../apartment_img/horizontal_evening.png");
         background-color: #1e2948;
@@ -106,7 +105,7 @@
         cursor: pointer;
       }
       
-       /*AI-assisted — ChatGPT:
+       /*AI-assisted — Claude:
         Helped expand and edit the original apartment artwork
         by extending the scene and adding a balcony*/
       .scroll-container::before {
@@ -123,7 +122,7 @@
         width: calc(2172*100vh/624);
       }
       
-      /* AI-assisted — ChatGPT:
+      /* AI-assisted — Claude:
       Helped create a second background image overlay with
       an opacity transition to switch the apartment lighting
       when the hidden checkbox is selected. */
