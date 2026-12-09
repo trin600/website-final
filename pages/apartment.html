@@ -18,6 +18,10 @@
         align-items: center;
         height: 100vh;
       }
+      
+      :root{
+        --u: calc(100vh / 624);
+      }
 
       .scroll-container {
         background-image: url("../apartment_img/horizontal_evening.png");
@@ -63,10 +67,10 @@
       }
       
         .card-lamp {
-        left: 110px;
-        width: 150px;
-        height: 210px;
-        top: 310px;
+        left: calc(110 * var(--u));
+        width: calc(150 * var(--u));
+        height: calc(210 * var(--u));
+        top: calc(310 * var(--u));
         cursor: pointer;
       }
       
@@ -76,29 +80,29 @@
   position: absolute;
   inset: 0;
   background-image: url("../apartment_img/lights_off.png");  
-  background-size: auto;
+  background-size: 100% 100%;
   background-position: left top;
   background-repeat: no-repeat;
   opacity: 0;
   transition: opacity 0.8s ease;
-  /*this line below i used ai to fix the background*/
-  --u: calc(100vh / 624);
+  height: 100vh;
+  width: calc(2172*100vh/624);
 }
 
 #lamp-toggle:checked ~ .scroll-container::before {
   opacity: 1;
 }
        .card-window {
-        left: 430px;
-        top: 100px;
-        width: 1100px;
-        height: 300px;
+        left: calc(430 * var(--u));
+        top: calc(100 * var(--u));
+        width: calc(1100 * var(--u));
+        height: calc(300 * var(--u));
         }
         .card-balcony {
-       left: 1570px;
-        top: 150px;
-        width: 350px;
-        height: 300px;
+       left: calc(1570 * var(--u));
+        top: calc(150 * var(--u));
+        width: calc(350 * var(--u));
+        height: calc(300 * var(--u));
 
       }
       
