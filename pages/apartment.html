@@ -4,14 +4,18 @@
     <meta charset="UTF-8">
     <title>The Apartment</title>
     <!-- Created by Trinity Lee on December 07 2026 -->
-    <!-- AI WAS USED IN CREATION OF THIS WEBSITE-->
-
+    <!-- AI-assisted: AI was used during development to help refine and troubleshoot parts of the CSS, including layout, 
+    typography, hover effects and transitions. The original concept, creative direction and content came from my own ideas. 
+    Specific areas of AI assistance are identified in the comments below. -->
+    
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Cherry+Bomb+One&display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Chilanka&display=swap" rel="stylesheet">
 
     <style>
+      /* AI-assisted: keeping the picture centered top to bottom with sideways scrolling only
+         (display flex, align-items, overflow) and the page fade-in (the animation line) */
       body {
         background-color: #000000;
         margin: 0;
@@ -22,11 +26,15 @@
         height: 100vh;
         animation: page-in 0.8s ease both;
       }
-
+      
+      /* AI-assisted: --u is one "picture pixel" at the current window height,
+         so the picture and the hotspots scale together */
       :root {
         --u: calc(100vh / 624);
       }
-
+      
+      /* AI-assisted: sizing the picture from the window height (100vh and the width calc)
+         so it fills the screen and keeps its shape. The picture itself is my own */
       .scroll-container {
         background-image: url("../apartment_img/horizontal_evening.png");
         background-color: #1e2948;
@@ -44,7 +52,9 @@
       .intitem {
         position: absolute;
       }
-
+      
+      /* AI-assisted: the "being written" hover text (clip-path with steps) and its fade-out timing.
+         The wording and the Caveat font are my own choices */
       .intitem span {
         position: absolute;
         top: 50%;
@@ -68,11 +78,14 @@
         clip-path: inset(0 0 0 0);
         transition: clip-path 1s steps(30, end);
       }
-
+      
+      /* AI-assisted: hides the checkbox used for the lamp switch */
       input {
         display: none;
       }
-
+      
+      /* The position and size numbers are my own; AI-assisted: wrapping them in calc() with --u
+         so they scale with the picture */
       .card-lamp {
         left: calc(110 * var(--u));
         width: calc(150 * var(--u));
@@ -81,7 +94,9 @@
         cursor: pointer;
       }
 
-
+      
+       /* AI-assisted: the second picture (lights off) layered on top of the first and faded in
+         when the lamp is clicked. The picture is my own */
       .scroll-container::before {
         content: "";
         position: absolute;
@@ -95,11 +110,13 @@
         height: 100vh;
         width: calc(2172*100vh/624);
       }
-
+      
+      /* AI-assisted: the hidden checkbox trick that makes the lamp click work without JavaScript */
       #lamp-toggle:checked~.scroll-container::before {
         opacity: 1;
       }
-
+      
+      /* The position and size numbers are my own; AI-assisted: the calc() with --u */
       .card-window {
         left: calc(430 * var(--u));
         top: calc(100 * var(--u));
@@ -114,7 +131,10 @@
         height: calc(300 * var(--u));
 
       }
-
+      
+      
+      /* AI-assisted: the drop-down menu structure and its hover behaviour (the rules down to
+         .menu:hover ul). The colours, sizes, fonts and placement were adjusted by me */
       .menu {
         position: fixed;
         top: 0px;
@@ -181,7 +201,9 @@
     </style>
   </head>
   <body>
-
+    
+    <!-- AI-assisted: the hidden checkbox and the lamp label that switch the picture without JavaScript.
+    The text inside each hotspot is my own -->
     <input type="checkbox" id="lamp-toggle">
     <div class="scroll-container">
 
