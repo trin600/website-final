@@ -4,21 +4,20 @@
     <meta charset="UTF-8">
     <title>The Apartment</title>
     <!-- Created by Trinity Lee on December 08 2026 -->
-    <!-- This page was not created by ai-->
+    <!-- AI WAS USED IN CREATION OF THIS WEBSITE-->
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bungee+Hairline&family=Chilanka&display=swap" rel="stylesheet">
 
-
     <style>
       body {
+        margin: 0;
         background: #1D1D1D;
-        color: E0DCD1;
+        color: #E0DCD1;
         background-image: url("../about_img/background.jpg");
-        background-size: flex;
+        background-attachment: fixed;
         animation: page-in 0.8s ease both;
-
       }
 
       h1 {
@@ -29,15 +28,31 @@
         font-size: 10vh;
       }
 
+      /* 1200px centered container, with the two columns inside it */
       .container {
         display: grid;
-        grid-template-columns: 40% 60%;
-        width: 1500px;
-        height: 1600px;
-        gap: 0;
+        grid-template-columns: 3fr 3fr;
+        gap: 30px;
+        width: 100%;
+        max-width: 1200px;
+        height: auto;
         margin-left: auto;
         margin-right: auto;
-        background-color: #1D1D1D;
+        background-color: #000000;
+        box-sizing: border-box;
+        padding-bottom: 80px;
+        margin-bottom: 60px;
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .grid-item {
+        padding: 20px;
+      }
+
+      /* the last block (REMEMBER) takes up both columns */
+      .grid-item:last-child {
+        grid-column: span 2;
       }
 
       .grid-item h1 {
@@ -48,8 +63,12 @@
       }
 
       .grid-item img {
-        width: 30%;
+        width: 100%;
+        height: 100%;
+        min-height: 300px;
+        object-fit: cover;
         display: block;
+        border-radius: 12px;
       }
 
       .grid-item p {
@@ -60,15 +79,17 @@
         line-height: 40px;
         margin: auto auto;
         padding: 20px 20px;
-        margin-top: -30px
+        margin-top: -30px;
       }
-      
-       .menu {
+
+      /* drop-down menu */
+      .menu {
         position: fixed;
         top: 0px;
         z-index: 100;
         right: 0;
         margin-right: 300px;
+        width: 230px;
         font-size: 15px;
         font-family: "Chilanka", cursive;
         font-weight: 400;
@@ -77,7 +98,7 @@
 
       .menu-title {
         background: #000000B3;
-        padding: 20px 40px;
+        padding: 18px 30px;
         text-transform: uppercase;
         cursor: pointer;
         color: white;
@@ -86,10 +107,11 @@
       .menu ul {
         position: absolute;
         top: 100%;
+        left: 0;
+        right: 0;
         margin: 0;
         padding: 0;
         list-style: none;
-        min-width: 100%;
         background: #000000B3;
         visibility: hidden;
 
@@ -104,12 +126,11 @@
         color: white;
         text-decoration: none;
         text-transform: uppercase;
-        white-space: nowrap
+        white-space: nowrap;
       }
 
       .menu li a:hover {
         background: #333571;
-
       }
 
       .menu:hover ul,
@@ -120,9 +141,8 @@
         transition: opacity 0.3s ease, transform 0.3s ease;
       }
 
-      
       @keyframes page-in {
-      0% {
+        0% {
           opacity: 0;
         }
       }
@@ -130,46 +150,40 @@
   </head>
   <body>
 
-
     <h1> ABOUT THE WEBSITE</h1>
     <div class="container">
 
       <div class="grid-item">
         <h1>PURPOSE</h1>
-        <p> The only purpose for this website is to test my creativity to the limits. I wanted the webstie to mainly focus the different functionality of each page, but before I got to that, I needed a setting.</p>
+        <p> The only purpose for this website is to test my creativity to the limits. I wanted the website to mainly focus the different functionality of each page, but before I got to that, I needed a setting.</p>
       </div>
-
-
 
       <div class="grid-item">
         <img src="../about_img/falling.jpg" alt="Stars falling from sky">
       </div>
-      
-       <div class="grid-item">
-        <img src="../about_img/stars.jpg" alt="Stars falling from sky">
+
+      <div class="grid-item">
+        <img src="../about_img/stars.jpg" alt="Night sky full of stars">
       </div>
-      
+
       <div class="grid-item">
         <h1>CREATION</h1>
-        <p> I needed something the website to be about, so I went back to the city and touch some grass. And I saw a sunset, Maybe it was because I was lacking sleep, stressed from assignments, or maybe just home sick, But that sunset was me think and apperciate the things I had around me, and how I got here.</p>
+        <p> I needed something for the website to be about, so I went back to the city and touched some grass. And I saw a sunset, Maybe it was because I was lacking sleep, stressed from assignments, or maybe just homesick, But that sunset made me think and appreciate the things I had around me, and how I got here.</p>
       </div>
-      
-      
+
       <div class="grid-item">
         <h1>REMEMBER</h1>
         <p>I wanted to make something different, something to remember. If I was going to use AI for something I better pour my soul into it and work twice as hard into something I could be proud of.</p>
+      <h1>HOW LUCKY AM I THAT SOME<br>THINGS DIDN'T WORK OUT</h1>
       </div>
     </div>
-    
-    
-    
 
     <nav class="menu">
       <div class="menu-title">About the Website</div>
       <ul>
         <li><a href="../index.html">Home Page</a></li>
-        <li><a href="../pages/apartment.html">Apartment</a></li>
-        <li><a href="../pages/view.html">Balcony</a></li>
+        <li><a href="apartment.html">Apartment</a></li>
+        <li><a href="view.html">Balcony</a></li>
       </ul>
     </nav>
 
