@@ -4,18 +4,23 @@
     <meta charset="UTF-8">
     <title>The Apartment</title>
     <!-- Created by Trinity Lee on December 07 2026 -->
-    <!-- AI-assisted: AI was used during development to help refine and troubleshoot parts of the CSS, including layout, 
-    typography, hover effects and transitions. The original concept, creative direction and content came from my own ideas. 
-    Specific areas of AI assistance are identified in the comments below. -->
-    
+    <!-- AI-assisted: ChatGPT and Claude were used during development to troubleshoot
+    HTML and CSS issues, understand code, and assist with specific elements such as
+    slideshow transitions, navigation interactions, hover effects, gradients,
+    and image editing. The original website concept, overall layout, structure,
+    creative direction, and content were developed by me. Specific instances
+    of AI-assisted code are identified in the comments throughout the project.-->
+      
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Cherry+Bomb+One&display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Chilanka&display=swap" rel="stylesheet">
 
     <style>
-      /* AI-assisted: keeping the picture centered top to bottom with sideways scrolling only
-         (display flex, align-items, overflow) and the page fade-in (the animation line) */
+      /* AI-assisted — Claude:
+      Helped implement the horizontal scrolling layout using Flexbox,
+      hide vertical scrolling, vertically center the apartment image,
+      and add a page fade-in animation. */
       body {
         background-color: #000000;
         margin: 0;
@@ -27,14 +32,18 @@
         animation: page-in 0.8s ease both;
       }
       
-      /* AI-assisted: --u is one "picture pixel" at the current window height,
-         so the picture and the hotspots scale together */
+      /* AI-assisted — Calude:
+      Helped create the --u CSS variable using viewport height
+      so the background image and interactive hotspots scale together. */
       :root {
         --u: calc(100vh / 624);
       }
       
-      /* AI-assisted: sizing the picture from the window height (100vh and the width calc)
-         so it fills the screen and keeps its shape. The picture itself is my own */
+      /* AI-assisted — ChatGPT:
+      Helped calculate the container dimensions and configure
+      background sizing to preserve the image proportions while
+      filling the viewport. The aprtment image was taken off of pintrest
+      and was later expaded to have a higher width. */
       .scroll-container {
         background-image: url("../apartment_img/horizontal_evening.png");
         background-color: #1e2948;
@@ -53,8 +62,10 @@
         position: absolute;
       }
       
-      /* AI-assisted: the "being written" hover text (clip-path with steps) and its fade-out timing.
-         The wording and the Caveat font are my own choices */
+      /* AI-assisted — Claude:
+      Helped implement the text reveal effect using clip-path,
+      opacity and CSS transitions. The displayed wording and
+      font selection are my own. */
       .intitem span {
         position: absolute;
         top: 50%;
@@ -79,13 +90,14 @@
         transition: clip-path 1s steps(30, end);
       }
       
-      /* AI-assisted: hides the checkbox used for the lamp switch */
       input {
         display: none;
       }
       
-      /* The position and size numbers are my own; AI-assisted: wrapping them in calc() with --u
-         so they scale with the picture */
+      /* AI-assisted — Claude:
+      Helped use the --u variable and calc() to scale the
+      lamp hotspot position and dimensions with the background image.
+      The original position and size values were selected by me. */
       .card-lamp {
         left: calc(110 * var(--u));
         width: calc(150 * var(--u));
@@ -93,10 +105,10 @@
         top: calc(310 * var(--u));
         cursor: pointer;
       }
-
       
-       /* AI-assisted: the second picture (lights off) layered on top of the first and faded in
-         when the lamp is clicked. The picture is my own */
+       /*AI-assisted — ChatGPT:
+        Helped expand and edit the original apartment artwork
+        by extending the scene and adding a balcony*/
       .scroll-container::before {
         content: "";
         position: absolute;
@@ -111,12 +123,19 @@
         width: calc(2172*100vh/624);
       }
       
-      /* AI-assisted: the hidden checkbox trick that makes the lamp click work without JavaScript */
+      /* AI-assisted — ChatGPT:
+      Helped create a second background image overlay with
+      an opacity transition to switch the apartment lighting
+      when the hidden checkbox is selected. */
       #lamp-toggle:checked~.scroll-container::before {
         opacity: 1;
       }
       
-      /* The position and size numbers are my own; AI-assisted: the calc() with --u */
+      /* AI-assisted — Claude:
+      Helped adapt hotspot positioning and sizing with calc()
+      and the --u variable so interactive areas stay aligned
+      with the scaled background image. The orginal value was
+      manually done by me.*/
       .card-window {
         left: calc(430 * var(--u));
         top: calc(100 * var(--u));
@@ -132,9 +151,11 @@
 
       }
       
-      
-      /* AI-assisted: the drop-down menu structure and its hover behaviour (the rules down to
-         .menu:hover ul). The colours, sizes, fonts and placement were adjusted by me */
+      /* AI-assisted — Claude:
+      Helped develop the dropdown navigation and
+      its hover and focus interactions using CSS visibility,
+      opacity and transform transitions. The visual styling, 
+      block display, typography, and placement were adjusted by me. */
       .menu {
         position: fixed;
         top: 0px;
@@ -202,8 +223,9 @@
   </head>
   <body>
     
-    <!-- AI-assisted: the hidden checkbox and the lamp label that switch the picture without JavaScript.
-    The text inside each hotspot is my own -->
+   <!-- AI-assisted — Calude:
+    Helped connect the hidden checkbox to the lamp label
+    so clicking the lamp toggles the lighting without JavaScript. -->
     <input type="checkbox" id="lamp-toggle">
     <div class="scroll-container">
 

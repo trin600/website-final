@@ -4,9 +4,12 @@
     <meta charset="UTF-8">
     <title>About the Website</title>
     <!-- Created by Trinity Lee on December 08 2026 -->
-    <!-- AI-assisted: AI was used during development to help refine and troubleshoot parts of the CSS, including layout, 
-    typography, hover effects and transitions. The original concept, creative direction and content came from my own ideas. 
-    Specific areas of AI assistance are identified in the comments below. -->
+    <!-- AI-assisted: ChatGPT and Claude were used during development to troubleshoot
+    HTML and CSS issues, understand code, and assist with specific elements such as
+    slideshow transitions, navigation interactions, hover effects, gradients,
+    and image editing. The original website concept, overall layout, structure,
+    creative direction, and content were developed by me. Specific instances
+    of AI-assisted code are identified in the comments throughout the project.-->
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,8 +30,12 @@
         animation: page-in 1s ease both;
       }
 
-      /* MAIN PAGE CONTAINER */
-      /* AI-assisted: Helped refine the centered page container, including its maximum width, background and overall layout. */
+      /* AI-assisted — ChatGPT:
+      Helped troubleshoot the .page container by explaining how
+      max-width, margin: auto, overflow and box-shadow work together
+      to create a centered page with a contained background.
+      The overall page design, dimensions and visual styling were
+      chosen and implemented by me. */
       .page {
         max-width: 1200px;
         margin: auto;
@@ -37,7 +44,6 @@
         box-shadow: 0 0 60px #00000080;
       }
 
-      /* LINKS */
       a:link {
         color: #B5A9C9;
       }
@@ -59,7 +65,6 @@
         line-height: 2;
       }
 
-      /* NAVIGATION */
       .menu {
         position: fixed;
         top: 0;
@@ -111,9 +116,14 @@
         background: #333571;
       }
 
-      /* INTRODUCTION */
-      /* AI-assisted: Helped develop the introduction section's flexbox layout, spacing and background gradient. */
-      .intro {
+      /* AI-assisted — ChatGPT:
+      Helped troubleshoot the .intro section's Flexbox properties,
+      including flex-direction and justify-content, to vertically
+      arrange and position the introduction content.
+      Also assisted with understanding the layered linear-gradient.
+      The section's content, design, spacing preferences and
+      overall visual direction were created by me. */
+       .intro {
         min-height: 480px;
         padding: 130px 80px 70px;
         display: flex;
@@ -156,7 +166,6 @@
         letter-spacing: 3px;
       }
 
-      /* GENERAL SECTIONS */
       .content {
         padding: 80px;
       }
@@ -189,7 +198,16 @@
         margin: 70px 0;
       }
 
-      /* IMAGE AND TEXT LAYOUT */
+      
+      /* AI-assisted — ChatGPT:
+      Helped explain and troubleshoot the CSS hover zoom effect
+      using transform: scale() and transition.
+      Assisted with the image enlargement and smooth transition
+      when the cursor moves over an image.
+      The image selection, dimensions, layout and placement
+      were determined by me. */
+      
+      
       .story {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -197,8 +215,7 @@
         gap: 65px;
         margin-bottom: 80px;
       }
-
-      /* AI-assisted: Helped implement the image zoom effect and smooth hover transition. */
+      
       .story-image {
         position: relative;
         overflow: hidden;
@@ -262,7 +279,6 @@
         margin-top: 45px;
       }
 
-      /* WEBSITE DIRECTORY */
       .details {
         padding: 80px;
       }
@@ -273,8 +289,13 @@
         font-weight: 600;
       }
 
-      /* AI-assisted: Helped create and style the website directory table,
-     including its structure, spacing, borders and hover effects. */
+      /* AI-assisted — ChatGPT:
+      Helped troubleshoot specific CSS styling for the website
+      directory table, including border-collapse, row hover
+      transitions, background changes and cell spacing.
+      The HTML table structure, column headings, descriptions,
+      page information and overall content were organized
+      and written by me. */
       table {
         width: 100%;
         border-collapse: collapse;
@@ -304,7 +325,6 @@
         background: #25232B;
       }
 
-      /* FOOTER */
       footer {
         padding: 35px 80px;
         background: #080808;
@@ -316,72 +336,19 @@
         font-size: 13px;
       }
 
-      /* PAGE ANIMATION */
+
       @keyframes page-in {
-        from {
+        0% {
           opacity: 0;
           transform: translateY(12px);
         }
 
-        to {
+        100% {
           opacity: 1;
           transform: translateY(0);
         }
       }
 
-      /* SMALLER SCREENS */
-      /* AI-assisted: Helped adjust the layout for smaller screens using responsive CSS. */
-      @media (max-width: 750px) {
-        .intro {
-          padding: 130px 30px 70px;
-        }
-
-        .content,
-        .details {
-          padding: 40px 25px;
-        }
-
-        .story {
-          grid-template-columns: 1fr;
-          gap: 25px;
-        }
-
-        .story-image {
-          height: 300px;
-        }
-
-        .story.reverse .story-image {
-          order: 0;
-        }
-
-        .section-title {
-          font-size: 40px;
-        }
-
-        .remember {
-          padding: 70px 25px;
-        }
-
-        .menu {
-          right: 10px;
-          width: 190px;
-        }
-
-        footer {
-          padding: 30px 25px;
-          flex-direction: column;
-          gap: 15px;
-        }
-
-        table {
-          font-size: 12px;
-        }
-
-        th,
-        td {
-          padding: 12px 6px;
-        }
-      }
     </style>
   </head>
   <body>
@@ -478,7 +445,10 @@
           atmosphere and way of interacting.
         </p>
 
-        <!-- AI-assisted: Helped develop the HTML table structure and organize the website information into columns and rows. -->
+        <!-- AI-assisted — ChatGPT:
+        Helped troubleshoot the organization of the website directory
+        table, including the use of table headings, rows and data cells
+        to display the page descriptions and interactions. -->
         <table>
           <thead>
             <tr>
@@ -510,6 +480,7 @@
             </tr>
           </tbody>
         </table>
+        
         <div class="divider"></div>
         <h2>Created</h2>
         <p>
@@ -526,7 +497,7 @@
           Email: t267lee@uwaterloo.ca
         </p>
       </section>
-      <!-- FOOTER -->
+
       <footer>
         <span>THE DEMURE SITE</span>
         <span>AN EXPERIMENT IN CREATIVITY</span>
