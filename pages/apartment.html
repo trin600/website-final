@@ -5,7 +5,7 @@
     <title>The Apartment</title>
     <!-- Created by Trinity Lee on December 07 2026 -->
     <!-- AI WAS USED IN CREATION OF THIS WEBSITE-->
-    
+
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Cherry+Bomb+One&display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,8 +22,8 @@
         height: 100vh;
         animation: page-in 0.8s ease both;
       }
-      
-      :root{
+
+      :root {
         --u: calc(100vh / 624);
       }
 
@@ -41,11 +41,11 @@
         position: relative;
       }
 
-      .intitem{
+      .intitem {
         position: absolute;
       }
-      
-      .intitem span{
+
+      .intitem span {
         position: absolute;
         top: 50%;
         left: 0;
@@ -62,58 +62,60 @@
         transition: opacity 0.4s ease, clip-path 0s linear 0.4s;
         opacity: 0;
       }
-      
-      .intitem:hover span{
-        opacity: 1; 
+
+      .intitem:hover span {
+        opacity: 1;
         clip-path: inset(0 0 0 0);
         transition: clip-path 1s steps(30, end);
       }
-      
-      input{
+
+      input {
         display: none;
       }
-      
-        .card-lamp {
+
+      .card-lamp {
         left: calc(110 * var(--u));
         width: calc(150 * var(--u));
         height: calc(210 * var(--u));
         top: calc(310 * var(--u));
         cursor: pointer;
       }
-      
-      
-      .scroll-container::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("../apartment_img/lights_off.png");  
-  background-size: 100% 100%;
-  background-position: left top;
-  background-repeat: no-repeat;
-  opacity: 0;
-  transition: opacity 0.8s ease;
-  height: 100vh;
-  width: calc(2172*100vh/624);
-}
 
-#lamp-toggle:checked ~ .scroll-container::before {
-  opacity: 1;
-}
-       .card-window {
+
+      .scroll-container::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: url("../apartment_img/lights_off.png");
+        background-size: 100% 100%;
+        background-position: left top;
+        background-repeat: no-repeat;
+        opacity: 0;
+        transition: opacity 0.8s ease;
+        height: 100vh;
+        width: calc(2172*100vh/624);
+      }
+
+      #lamp-toggle:checked~.scroll-container::before {
+        opacity: 1;
+      }
+
+      .card-window {
         left: calc(430 * var(--u));
         top: calc(100 * var(--u));
         width: calc(1100 * var(--u));
         height: calc(300 * var(--u));
-        }
-        .card-balcony {
-       left: calc(1570 * var(--u));
+      }
+
+      .card-balcony {
+        left: calc(1570 * var(--u));
         top: calc(150 * var(--u));
         width: calc(350 * var(--u));
         height: calc(300 * var(--u));
 
       }
-      
-       .menu {
+
+      .menu {
         position: fixed;
         top: 0px;
         z-index: 100;
@@ -170,26 +172,26 @@
         transform: translateY(0);
         transition: opacity 0.3s ease, transform 0.3s ease;
       }
-      
-      @keyframes page-in{
-        0% {opacity: 0;}
+
+      @keyframes page-in {
+        0% {
+          opacity: 0;
+        }
       }
-      
-      
     </style>
   </head>
   <body>
-    
+
     <input type="checkbox" id="lamp-toggle">
     <div class="scroll-container">
-      
-      <label for="lamp-toggle" class="card-lamp intitem"><span>this is a <i>veryyy <br>demureee </i>    lamp...<br> You should click it</span></label>
+
+      <label for="lamp-toggle" class="card-lamp intitem"><span>this is a <i>veryyy <br>demureee </i> lamp...<br> You should click it</span></label>
       <div class="card-window intitem"><span>Heyyyy this view is also <i> very very veryyyy very very very very very demureeeeeeee</i></span></div>
       <a href="pages/balcony.html" class="card-balcony intitem"><span>woah look at the balconey view!<br>balcoye<br> bolcany<br>arggg you get the point</span></a>
-      
-      
+
+
     </div>
-    
+
     <nav class="menu">
       <div class="menu-title">Apartment</div>
       <ul>
@@ -199,7 +201,7 @@
         <li><a href="pages/about.html">About the website</a></li>
       </ul>
     </nav>
-    
-    
+
+
   </body>
 </html>
