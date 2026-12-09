@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en-ca">
+  <head>
+    <meta charset="UTF-8">
+    <title>The Apartment</title>
+    <!-- Created by Trinity Lee on December 07 2026 -->
+    <!-- AI WAS USED IN CREATION OF THIS WEBSITE-->
+
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Cherry+Bomb+One&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chilanka&display=swap" rel="stylesheet">
+  <style>
+    body{
+      background-color: #121212;
+      margin: 0;
+    }
+    
+    input {
+      display: none;
+    }
+    
+    .scene{
+      position: relative;
+    }
+    
+    .scene img{
+      display: block;
+        width: 100%;
+    }
+    
+    .night{
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    
+    #time-toggle:checked ~ .scene .night{
+      opacity: 1;
+    }
+    
+    .time-button{
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 15px 30px;
+      background: #000000B3;
+      color: white;
+      cursor: pointer;
+      z-index: 10;
+    }
+    
+    .time-button::before{
+      content: "switch to night"
+    }
+    
+    #time-toggled:check ~ .time-button::before {
+      content: "switch to evening";
+    }
+    
+    .menu li a {
+        display: block;
+        padding: 20px 40px;
+        color: white;
+        text-decoration: none;
+        text-transform: uppercase;
+        white-space: nowrap
+      }
+
+      .menu li a:hover {
+        background: #333571;
+
+      }
+
+      .menu:hover ul,
+      .menu:focus-within ul {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+      }
+
+     @keyframes page-in {
+        0% {
+          opacity: 0;
+        }
+      }
+    </style>
+    
+    <body>
+        <input type="checkbox" id="time-toggle">
+
+<div class="scene">
+  <img class="evening" src="../view_img/look.png" alt="City view at evening">
+  <img class="night" src="../view_img/night.png" alt="City view at night">
+</div>
+
+<label for="time-toggle" class="time-button"></label>
+   
+       <nav class="menu">
+      <div class="menu-title">Places to Explore</div>
+      <ul>
+        <li><a href="pages/apartment.html">Apartment</a></li>
+        <li><a href="pages/balcony_view.html">Balcony</a></li>
+        <li><a href="pages/about.html">About the website</a></li>
+      </ul>
+    </nav>
+
+      
+      
+    </body>
+  
+  
+  </head>
+</html>

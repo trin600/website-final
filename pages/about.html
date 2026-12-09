@@ -61,6 +61,34 @@
         padding: 20px 20px;
         margin-top: -30px
       }
+      
+      .menu li a {
+        display: block;
+        padding: 20px 40px;
+        color: white;
+        text-decoration: none;
+        text-transform: uppercase;
+        white-space: nowrap
+      }
+
+      .menu li a:hover {
+        background: #333571;
+
+      }
+
+      .menu:hover ul,
+      .menu:focus-within ul {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+      }
+
+      
+      @keyframes page-in {
+        0% {
+          opacity: 0;
+        }}
     </style>
   </head>
   <body>
@@ -79,7 +107,16 @@
     <div class="grid-item">
     <img src="../about_img/falling.jpg" alt="Stars falling from sky">
     </div>
-    
     </div>
+  
+     <nav class="menu">
+      <div class="menu-title">Places to Explore</div>
+      <ul>
+        <li><a href="pages/apartment.html">Apartment</a></li>
+        <li><a href="pages/balcony_view.html">Balcony</a></li>
+        <li><a href="pages/about.html">About the website</a></li>
+      </ul>
+    </nav>
+
   </body>
 </html>
