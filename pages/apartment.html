@@ -22,7 +22,7 @@
       .scroll-container {
         background-image: url("../apartment_img/horizontal_evening.png");
         background-color: #1e2948;
-        background-size: auto;
+        background-size: 100% 100%;
         background-position: left top;
         background-repeat: no-repeat;
         height: 100vh;
@@ -81,6 +81,8 @@
   background-repeat: no-repeat;
   opacity: 0;
   transition: opacity 0.8s ease;
+  /*this line below i used ai to fix the background*/
+  --u: calc(100vh / 624);
 }
 
 #lamp-toggle:checked ~ .scroll-container::before {
