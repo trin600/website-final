@@ -47,19 +47,22 @@
         left: 0;
         padding: 10px 16px;
         color: white;
-        opacity: 0;
         white-space: nowrap;
         pointer-events: none;
-        transition: opacity 0.3s ease;
         font-family: "Caveat", cursive;
         font-optical-sizing: auto;
         font-weight: 400;
         font-style: normal;
         font-size: 30px;
+        clip-path: inset(0 100% 0 0);
+        transition: opacity 0.4s ease, clip-path 0s linear 0.4s;
+        opacity: 0;
       }
       
       .intitem:hover span{
-        opacity: 1;
+        opacity: 1; 
+        clip-path: inset(0 0 0 0);
+        transition: clip-path 1s steps(30, end);
       }
       
       input{
